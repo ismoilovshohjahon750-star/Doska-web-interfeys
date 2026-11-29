@@ -1,0 +1,6 @@
+{
+  "name": "SmartBoard 86 — Veb Boşqaruv Markazi",
+  "description": "SmartBoard 86 interaktiv doskalarini masofadan boşqariş, dars taymerlari, xonalar, ōqituvçilar va kiriş jurnalini yuritiş uçun Telegram bot veb-portali.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
