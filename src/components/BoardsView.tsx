@@ -11,7 +11,7 @@ import {
   Wifi,
   WifiOff,
 } from 'lucide-react';
-import { findBoardForRoom, formatCountdown, getBoardDisplayTitle, normalizeId } from '../lib/formatters';
+import { findBoardForRoom, formatCountdown } from '../lib/formatters';
 import type { BoardSnapshot, RoomRecord } from '../types/smartboard';
 
 interface BoardsViewProps {
@@ -59,40 +59,24 @@ export function BoardsView({
   const [assignRoomName, setAssignRoomName] = useState('');
   const [assigning, setAssigning] = useState(false);
 
-  // Merge registered rooms with any unassigned connected boards so every live device is controllable
+  // Faqat xona nomi biriktirilgan (rōyxatga olingan) doskalarni kōrsatiş
   const items = useMemo<DisplayItem[]>(() => {
-    const result: DisplayItem[] = [];
-    const matchedBoardKeys = new Set<string>();
-
-    for (const room of rooms) {
-      const board = findBoardForRoom(room, boards);
-      if (board) {
-        matchedBoardKeys.add(normalizeId(board.key));
-      }
-      result.push({
-        id: room.id,
-        title: room.name,
-        subtitleId: room.id,
-        isRegistered: true,
-        room,
-        board,
-      });
-    }
-
-    for (const board of boards) {
-      if (!matchedBoardKeys.has(normalizeId(board.key))) {
-        const title = getBoardDisplayTitle(board);
-        result.push({
-          id: board.key,
-          title,
-          subtitleId: board.mac && board.mac !== 'N/A' ? board.mac : board.key,
-          isRegistered: board.isRegistered,
+    return rooms
+      .filter((room) => {
+        const cleanName = String(room.name || '').trim();
+        return cleanName.length > 0 && cleanName.toLowerCase() !== 'biriktirilmagan';
+      })
+      .map((room) => {
+        const board = findBoardForRoom(room, boards);
+        return {
+          id: room.id,
+          title: room.name,
+          subtitleId: room.id,
+          isRegistered: true,
+          room,
           board,
-        });
-      }
-    }
-
-    return result;
+        };
+      });
   }, [rooms, boards]);
 
   const unassignedOnlineBoards = useMemo(
