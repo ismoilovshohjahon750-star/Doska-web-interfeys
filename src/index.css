@@ -6,19 +6,43 @@
     --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    /* Core palette tokens */
+    --sb-obsidian: #0F1F17;
+    --sb-evergreen: #1E3A2E;
+    --sb-moss: #3E5A3F;
+    --sb-sage: #6B7F67;
+    --sb-stone: #C7CBB8;
+    --sb-olive: #3D4337;
   }
 
   body {
     font-family: var(--font-sans);
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    background-color: #F4F5EF;
+    color: #0F1F17;
+  }
+
+  .dark body {
+    background-color: #0F1F17;
+    color: #ECEEE6;
   }
 
   h1, h2, h3, h4, .font-display {
     font-family: var(--font-display);
   }
 
+  h1, h2 {
+    text-wrap: balance;
+  }
+
   code, pre, .font-mono {
     font-family: var(--font-mono);
+  }
+
+  *:focus-visible {
+    outline: 2px solid #6B7F67;
+    outline-offset: 2px;
   }
 }
 

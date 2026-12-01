@@ -158,53 +158,53 @@ export function BoardsView({
     <div className="space-y-6">
       {/* KPI Row */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-[#111622] p-4">
-          <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
+        <div className="border border-[#C7CBB8]/85 dark:border-[#263D30] rounded-xl bg-[#FAFAF6] dark:bg-[#15281F] p-4">
+          <div className="text-xs font-medium text-[#3D4337] dark:text-[#A9B8A4]">
             Onlayn doskalar
           </div>
-          <div className="mt-1.5 text-2xl font-display font-bold tabular-nums text-slate-900 dark:text-white">
-            {stats.onlineCount} <span className="text-sm font-normal text-slate-400">/ {stats.totalItems}</span>
+          <div className="mt-1.5 text-2xl font-display font-bold tabular-nums text-[#0F1F17] dark:text-[#ECEEE6]">
+            {stats.onlineCount} <span className="text-sm font-normal text-[#6B7F67] dark:text-[#8E9F89]">/ {stats.totalItems}</span>
           </div>
         </div>
-        <div className="border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-[#111622] p-4">
-          <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
+        <div className="border border-[#C7CBB8]/85 dark:border-[#263D30] rounded-xl bg-[#FAFAF6] dark:bg-[#15281F] p-4">
+          <div className="text-xs font-medium text-[#3D4337] dark:text-[#A9B8A4]">
             Faol darslar
           </div>
-          <div className="mt-1.5 text-2xl font-display font-bold tabular-nums text-amber-600 dark:text-amber-400">
+          <div className="mt-1.5 text-2xl font-display font-bold tabular-nums text-[#3E5A3F] dark:text-[#A6BE9E]">
             {stats.activeLessons}
           </div>
         </div>
-        <div className="border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-[#111622] p-4">
-          <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
+        <div className="border border-[#C7CBB8]/85 dark:border-[#263D30] rounded-xl bg-[#FAFAF6] dark:bg-[#15281F] p-4">
+          <div className="text-xs font-medium text-[#3D4337] dark:text-[#A9B8A4]">
             Qulfdagi doskalar
           </div>
-          <div className="mt-1.5 text-2xl font-display font-bold tabular-nums text-emerald-600 dark:text-emerald-400">
+          <div className="mt-1.5 text-2xl font-display font-bold tabular-nums text-[#1E3A2E] dark:text-[#C7CBB8]">
             {stats.lockedOnline}
           </div>
         </div>
-        <div className="border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-[#111622] p-4">
-          <div className="text-xs font-medium text-slate-500 dark:text-slate-400">
+        <div className="border border-[#C7CBB8]/85 dark:border-[#263D30] rounded-xl bg-[#FAFAF6] dark:bg-[#15281F] p-4">
+          <div className="text-xs font-medium text-[#3D4337] dark:text-[#A9B8A4]">
             Rōyxatdagi xonalar
           </div>
-          <div className="mt-1.5 text-2xl font-display font-bold tabular-nums text-slate-900 dark:text-white">
+          <div className="mt-1.5 text-2xl font-display font-bold tabular-nums text-[#0F1F17] dark:text-[#ECEEE6]">
             {stats.roomsCount}
           </div>
         </div>
       </div>
 
-      {/* Unassigned New Board Notification (Mirrors Bot's [Yangi Doska] alert) */}
+      {/* Unassigned New Board Notification (Faqat Adminlar uchun) */}
       {userRole === 'ADMIN' && unassignedOnlineBoards.length > 0 && (
         <div className="space-y-2.5">
           {unassignedOnlineBoards.map((board) => (
             <div
               key={board.key}
-              className="border border-sky-200 dark:border-sky-900/70 bg-sky-50/70 dark:bg-sky-950/30 rounded-xl px-4 py-3.5 flex flex-wrap items-center justify-between gap-4"
+              className="border border-[#6B7F67]/60 dark:border-[#3E5A3F] bg-[#ECEEE4] dark:bg-[#1E3A2E]/75 rounded-xl px-4 py-3.5 flex flex-wrap items-center justify-between gap-4"
             >
               <div className="space-y-0.5 min-w-0">
-                <div className="text-sm font-semibold text-sky-900 dark:text-sky-200">
+                <div className="text-sm font-semibold text-[#0F1F17] dark:text-[#ECEEE6]">
                   Yangi interaktiv doska aniqlandi (xona biriktirilmagan)
                 </div>
-                <div className="text-xs text-sky-700 dark:text-sky-400 font-mono truncate">
+                <div className="text-xs text-[#3D4337] dark:text-[#C7CBB8] font-mono truncate">
                   ID: {board.mac !== 'N/A' ? board.mac : board.key}
                   {board.ip ? ` · IP: ${board.ip}` : ''}
                 </div>
@@ -215,7 +215,7 @@ export function BoardsView({
                   setAssignModalBoard(board);
                   setAssignRoomName('');
                 }}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#1E3A2E] hover:bg-[#3E5A3F] dark:bg-[#3E5A3F] dark:hover:bg-[#4D6F4E] text-[#F4F5EF] text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Xonaga biriktiriş</span>
@@ -225,14 +225,14 @@ export function BoardsView({
         </div>
       )}
 
-      {/* Global Batch Controls (Mirrors Bot's "Barça doskalar (HAMMASI)") - Faqat Adminlar uchun */}
+      {/* Global Batch Controls (Faqat Adminlar uchun) */}
       {userRole === 'ADMIN' && items.length > 0 && (
-        <div className="border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-[#111622] p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="border border-[#C7CBB8]/85 dark:border-[#263D30] rounded-xl bg-[#FAFAF6] dark:bg-[#15281F] p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
-            <h2 className="font-display text-sm font-semibold text-slate-900 dark:text-white">
+            <h2 className="font-display text-sm font-semibold text-[#0F1F17] dark:text-[#ECEEE6]">
               Barça doskalar uçun tezkor amal (Hammasi)
             </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            <p className="text-xs text-[#3D4337] dark:text-[#A9B8A4] mt-0.5">
               Bitta buyruq bilan barça ulangan doskalarni oçiş, uzaytiriş yoki qulflaş.
             </p>
           </div>
@@ -242,13 +242,13 @@ export function BoardsView({
               value={globalTeacher}
               onChange={(e) => setGlobalTeacher(e.target.value)}
               placeholder="Ōqituvçi ismi (ixtiyoriy)"
-              className="h-9 px-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-xs focus:outline-none focus:ring-2 focus:ring-sky-500 w-44"
+              className="h-9 px-3 rounded-lg border border-[#C7CBB8] dark:border-[#3D4337] bg-white dark:bg-[#0F1F17] text-[#0F1F17] dark:text-[#ECEEE6] placeholder:text-[#6B7F67] text-xs focus:outline-none focus:ring-2 focus:ring-[#3E5A3F] dark:focus:ring-[#6B7F67] w-44"
             />
             <select
               value={globalDuration}
               onChange={(e) => setGlobalDuration(Number(e.target.value))}
               aria-label="Umumiy dars davomiyligi"
-              className="h-9 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-sky-500"
+              className="h-9 px-2.5 rounded-lg border border-[#C7CBB8] dark:border-[#3D4337] bg-white dark:bg-[#0F1F17] text-[#0F1F17] dark:text-[#ECEEE6] text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[#3E5A3F] dark:focus:ring-[#6B7F67]"
             >
               <option value={15}>15 daqiqa</option>
               <option value={30}>30 daqiqa</option>
@@ -260,7 +260,7 @@ export function BoardsView({
               type="button"
               disabled={actionLoadingKey === 'ALL:unlock'}
               onClick={() => onUnlock('ALL', globalDuration, globalTeacher.trim() || undefined)}
-              className="h-9 px-3.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors disabled:opacity-50 whitespace-nowrap shrink-0 cursor-pointer"
+              className="h-9 px-3.5 rounded-lg bg-[#3E5A3F] hover:bg-[#1E3A2E] dark:hover:bg-[#4D6F4E] text-[#F4F5EF] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors disabled:opacity-50 whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Unlock className="w-3.5 h-3.5" />
               <span>Barçasini oçiş</span>
@@ -269,7 +269,7 @@ export function BoardsView({
               type="button"
               disabled={actionLoadingKey === 'ALL:extend'}
               onClick={() => onExtend('ALL', 10)}
-              className="h-9 px-3.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors disabled:opacity-50 whitespace-nowrap shrink-0 cursor-pointer"
+              className="h-9 px-3.5 rounded-lg border border-[#C7CBB8] dark:border-[#3D4337] bg-white dark:bg-[#1E3A2E] hover:bg-[#ECEEE4] dark:hover:bg-[#294A3B] text-[#0F1F17] dark:text-[#C7CBB8] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors disabled:opacity-50 whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Clock className="w-3.5 h-3.5" />
               <span>+10 daq</span>
@@ -278,7 +278,7 @@ export function BoardsView({
               type="button"
               disabled={actionLoadingKey === 'ALL:lock'}
               onClick={() => onLock('ALL', 'Veb panel orqali barçasi qulflandi')}
-              className="h-9 px-3.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors disabled:opacity-50 whitespace-nowrap shrink-0 cursor-pointer"
+              className="h-9 px-3.5 rounded-lg bg-[#7F2F2A] hover:bg-[#66231F] text-[#F4F5EF] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors disabled:opacity-50 whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Lock className="w-3.5 h-3.5" />
               <span>Barçasini qulflaş</span>
@@ -290,17 +290,17 @@ export function BoardsView({
       {/* Search & Filter Toolbar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="relative flex-1 max-w-sm">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <Search className="w-4 h-4 text-[#6B7F67] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Xona nomi, MAC yoki ōqituvçi bōyiça qidiriş..."
-            className="w-full h-10 pl-9 pr-3.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111622] text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-500"
+            className="w-full h-10 pl-9 pr-3.5 rounded-lg border border-[#C7CBB8] dark:border-[#2C4436] bg-[#FAFAF6] dark:bg-[#15281F] text-sm text-[#0F1F17] dark:text-[#ECEEE6] placeholder:text-[#6B7F67] focus:outline-none focus:ring-2 focus:ring-[#3E5A3F] dark:focus:ring-[#6B7F67]"
           />
         </div>
 
-        <div className="flex items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-x-auto">
+        <div className="flex items-center gap-1 p-1 rounded-lg bg-[#E6E8DC] dark:bg-[#14251C] border border-[#C7CBB8] dark:border-[#263D30] overflow-x-auto">
           {filterTabs.map((tab) => (
             <button
               key={tab.id}
@@ -308,8 +308,8 @@ export function BoardsView({
               onClick={() => setFilter(tab.id)}
               className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 filter === tab.id
-                  ? 'bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-xs'
-                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'
+                  ? 'bg-white dark:bg-[#3E5A3F] text-[#0F1F17] dark:text-[#F4F5EF] shadow-xs font-semibold'
+                  : 'text-[#3D4337] dark:text-[#A9B8A4] hover:text-[#0F1F17] dark:hover:text-[#ECEEE6]'
               }`}
             >
               {tab.label}
@@ -324,30 +324,30 @@ export function BoardsView({
           {[1, 2, 3].map((idx) => (
             <div
               key={idx}
-              className="border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-[#111622] p-5 space-y-4 animate-pulse"
+              className="border border-[#C7CBB8]/85 dark:border-[#263D30] rounded-xl bg-[#FAFAF6] dark:bg-[#15281F] p-5 space-y-4 animate-pulse"
             >
-              <div className="h-5 bg-slate-100 dark:bg-slate-800 rounded w-1/2" />
-              <div className="h-3 bg-slate-100 dark:bg-slate-800 rounded w-2/3" />
-              <div className="h-20 bg-slate-100 dark:bg-slate-800 rounded" />
-              <div className="h-9 bg-slate-100 dark:bg-slate-800 rounded" />
+              <div className="h-5 bg-[#E6E8DC] dark:bg-[#1E3A2E] rounded w-1/2" />
+              <div className="h-3 bg-[#E6E8DC] dark:bg-[#1E3A2E] rounded w-2/3" />
+              <div className="h-20 bg-[#E6E8DC] dark:bg-[#1E3A2E] rounded" />
+              <div className="h-9 bg-[#E6E8DC] dark:bg-[#1E3A2E] rounded" />
             </div>
           ))}
         </div>
       ) : items.length === 0 ? (
-        <div className="border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-[#111622] p-12 text-center space-y-3">
-          <div className="w-11 h-11 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 flex items-center justify-center mx-auto">
+        <div className="border border-[#C7CBB8]/85 dark:border-[#263D30] rounded-xl bg-[#FAFAF6] dark:bg-[#15281F] p-12 text-center space-y-3">
+          <div className="w-11 h-11 rounded-xl bg-[#E6E8DC] dark:bg-[#1E3A2E] text-[#3D4337] dark:text-[#C7CBB8] flex items-center justify-center mx-auto">
             <MonitorOff className="w-5 h-5" />
           </div>
-          <h3 className="font-display text-base font-semibold text-slate-900 dark:text-white">
+          <h3 className="font-display text-base font-semibold text-[#0F1F17] dark:text-[#ECEEE6]">
             Hozirça ulangan doskalar yoki xonalar yōq
           </h3>
-          <p className="text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto">
+          <p className="text-sm text-[#3D4337] dark:text-[#A9B8A4] max-w-md mx-auto">
             86 dyuymli Android doska ilovasida Markaziy Server manzilini ulang yoki Xonalar bōlimidan
             yangi qurilma qōşing.
           </p>
         </div>
       ) : filteredItems.length === 0 ? (
-        <div className="border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-[#111622] p-10 text-center text-sm text-slate-500 dark:text-slate-400">
+        <div className="border border-[#C7CBB8]/85 dark:border-[#263D30] rounded-xl bg-[#FAFAF6] dark:bg-[#15281F] p-10 text-center text-sm text-[#3D4337] dark:text-[#A9B8A4]">
           Tanlangan filtr yoki qidiruv bōyiça doska topilmadi.
         </div>
       ) : (
@@ -361,49 +361,49 @@ export function BoardsView({
 
             let statusText = 'Oflayn';
             let statusIcon = <WifiOff className="w-3.5 h-3.5" />;
-            let statusTone = 'text-rose-700 dark:text-rose-400';
+            let statusTone = 'text-[#8B322C] dark:text-[#E5A39E]';
 
             if (isOnline && isLocked) {
-              statusText = 'Qulfda (Kutish rejimi)';
+              statusText = 'Qulfda (Kutiş rejimi)';
               statusIcon = <Lock className="w-3.5 h-3.5" />;
-              statusTone = 'text-emerald-700 dark:text-emerald-400';
+              statusTone = 'text-[#1E3A2E] dark:text-[#C7CBB8]';
             } else if (isOnline && !isLocked) {
               statusText = 'Darsda (Oçiq)';
               statusIcon = <Unlock className="w-3.5 h-3.5" />;
-              statusTone = 'text-amber-700 dark:text-amber-400';
+              statusTone = 'text-[#3E5A3F] dark:text-[#A6BE9E]';
             }
 
             return (
               <div
                 key={item.id}
-                className="border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-[#111622] p-5 flex flex-col justify-between gap-4"
+                className="border border-[#C7CBB8]/85 dark:border-[#263D30] rounded-xl bg-[#FAFAF6] dark:bg-[#15281F] p-5 flex flex-col justify-between gap-4"
               >
                 <div className="space-y-4">
                   {/* Card Header */}
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <h3 className="font-display text-base font-bold text-slate-900 dark:text-white truncate">
+                      <h3 className="font-display text-base font-bold text-[#0F1F17] dark:text-[#ECEEE6] truncate">
                         {item.title}
                       </h3>
-                      <div className="mt-0.5 text-xs font-mono text-slate-500 dark:text-slate-400 truncate">
+                      <div className="mt-0.5 text-xs font-mono text-[#6B7F67] dark:text-[#9BAE97] truncate">
                         {item.subtitleId}
                         {!item.isRegistered && ' · Biriktirilmagan'}
                       </div>
                     </div>
-                    <div className={`inline-flex items-center gap-1.5 text-xs font-semibold shrink-0 ${statusTone}`}>
+                    <div className={`inline-flex items-center gap-1.5 text-xs font-semibold shrink-0 whitespace-nowrap ${statusTone}`}>
                       {statusIcon}
                       <span>{statusText}</span>
                     </div>
                   </div>
 
-                  {/* Clean Key-Value Spec Table (No nested rounded box cards!) */}
-                  <div className="border-t border-b border-slate-100 dark:border-slate-800/80 py-3 space-y-2 text-xs">
+                  {/* Clean Key-Value Spec Table */}
+                  <div className="border-t border-b border-[#C7CBB8]/55 dark:border-[#263D30] py-3 space-y-2 text-xs">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
-                        <Wifi className="w-3.5 h-3.5" />
+                      <span className="text-[#3D4337] dark:text-[#A9B8A4] flex items-center gap-1.5">
+                        <Wifi className="w-3.5 h-3.5 text-[#6B7F67]" />
                         <span>Tarmoq holati</span>
                       </span>
-                      <span className="font-medium text-slate-800 dark:text-slate-200">
+                      <span className="font-medium text-[#0F1F17] dark:text-[#ECEEE6]">
                         {isOnline ? 'Onlayn (Faol)' : 'Ulanmagan'}
                       </span>
                     </div>
@@ -411,20 +411,20 @@ export function BoardsView({
                     {isOnline && !isLocked && (
                       <>
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
-                            <Clock className="w-3.5 h-3.5" />
+                          <span className="text-[#3D4337] dark:text-[#A9B8A4] flex items-center gap-1.5">
+                            <Clock className="w-3.5 h-3.5 text-[#6B7F67]" />
                             <span>Qolgan vaqt</span>
                           </span>
-                          <span className="font-mono font-bold tabular-nums text-amber-700 dark:text-amber-400 text-sm">
+                          <span className="font-mono font-bold tabular-nums text-[#3E5A3F] dark:text-[#C7CBB8] text-sm">
                             {formatCountdown(b?.secondsRemaining || 0)}
                           </span>
                         </div>
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
-                            <UserCheck className="w-3.5 h-3.5" />
+                          <span className="text-[#3D4337] dark:text-[#A9B8A4] flex items-center gap-1.5">
+                            <UserCheck className="w-3.5 h-3.5 text-[#6B7F67]" />
                             <span>Mas’ul ōqituvçi</span>
                           </span>
-                          <span className="font-medium text-slate-800 dark:text-slate-200 truncate max-w-[160px]">
+                          <span className="font-medium text-[#0F1F17] dark:text-[#ECEEE6] truncate max-w-[160px]">
                             {b?.teacherName || 'Belgilanmagan'}
                           </span>
                         </div>
@@ -433,11 +433,11 @@ export function BoardsView({
 
                     {b?.ip && (
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
-                          <Monitor className="w-3.5 h-3.5" />
+                        <span className="text-[#3D4337] dark:text-[#A9B8A4] flex items-center gap-1.5">
+                          <Monitor className="w-3.5 h-3.5 text-[#6B7F67]" />
                           <span>IP manzil</span>
                         </span>
-                        <span className="font-mono tabular-nums text-slate-700 dark:text-slate-300">
+                        <span className="font-mono tabular-nums text-[#3D4337] dark:text-[#C7CBB8]">
                           {b.ip}
                         </span>
                       </div>
@@ -457,7 +457,7 @@ export function BoardsView({
                         }))
                       }
                       aria-label={`${item.title} dars davomiyligi`}
-                      className="h-9 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-sky-500 shrink-0"
+                      className="h-9 px-2.5 rounded-lg border border-[#C7CBB8] dark:border-[#3D4337] bg-white dark:bg-[#0F1F17] text-[#0F1F17] dark:text-[#ECEEE6] text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[#3E5A3F] dark:focus:ring-[#6B7F67] shrink-0"
                     >
                       <option value={15}>15 daq</option>
                       <option value={30}>30 daq</option>
@@ -469,7 +469,7 @@ export function BoardsView({
                       type="button"
                       disabled={actionLoadingKey === `${targetId}:unlock`}
                       onClick={() => onUnlock(targetId, selectedDuration)}
-                      className="flex-1 h-9 px-3 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors disabled:opacity-50 whitespace-nowrap cursor-pointer"
+                      className="flex-1 h-9 px-3 rounded-lg bg-[#1E3A2E] hover:bg-[#3E5A3F] dark:bg-[#3E5A3F] dark:hover:bg-[#4D6F4E] text-[#F4F5EF] text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors disabled:opacity-50 whitespace-nowrap cursor-pointer"
                     >
                       <Unlock className="w-3.5 h-3.5" />
                       <span>Darsni boşlaş</span>
@@ -481,7 +481,7 @@ export function BoardsView({
                       type="button"
                       disabled={actionLoadingKey === `${targetId}:extend`}
                       onClick={() => onExtend(targetId, 10)}
-                      className="h-9 px-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors disabled:opacity-50 whitespace-nowrap cursor-pointer"
+                      className="h-9 px-3 rounded-lg border border-[#C7CBB8] dark:border-[#3D4337] bg-white dark:bg-[#1E3A2E]/75 hover:bg-[#ECEEE4] dark:hover:bg-[#294A3B] text-[#0F1F17] dark:text-[#C7CBB8] text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors disabled:opacity-50 whitespace-nowrap cursor-pointer"
                     >
                       <Clock className="w-3.5 h-3.5" />
                       <span>+10 daqiqa</span>
@@ -490,7 +490,7 @@ export function BoardsView({
                       type="button"
                       disabled={actionLoadingKey === `${targetId}:lock`}
                       onClick={() => onLock(targetId, 'Veb boşqaruv panelidan qulflandi')}
-                      className="h-9 px-3 rounded-lg border border-rose-200 dark:border-rose-900/60 bg-rose-50 dark:bg-rose-950/30 hover:bg-rose-100 dark:hover:bg-rose-950/60 text-rose-700 dark:text-rose-300 text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors disabled:opacity-50 whitespace-nowrap cursor-pointer"
+                      className="h-9 px-3 rounded-lg border border-[#DFB9B5] dark:border-[#6A322D] bg-[#F8EAE8] dark:bg-[#331A18] hover:bg-[#F1DAD7] dark:hover:bg-[#42221F] text-[#7F2F2A] dark:text-[#F0B4AE] text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors disabled:opacity-50 whitespace-nowrap cursor-pointer"
                     >
                       <Lock className="w-3.5 h-3.5" />
                       <span>Qulflaş</span>
@@ -506,19 +506,19 @@ export function BoardsView({
       {/* Modal: Assign Unregistered Board to Room */}
       {assignModalBoard && (
         <div
-          className="fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-[#0F1F17]/70 backdrop-blur-[1px] flex items-center justify-center p-4"
           role="dialog"
           aria-modal="true"
         >
           <form
             onSubmit={handleAssignSubmit}
-            className="w-full max-w-md rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111622] p-6 space-y-5"
+            className="w-full max-w-md rounded-xl border border-[#C7CBB8] dark:border-[#3D4337] bg-[#FAFAF6] dark:bg-[#15281F] p-6 space-y-5"
           >
             <div className="space-y-1">
-              <h3 className="font-display text-lg font-bold text-slate-900 dark:text-white">
+              <h3 className="font-display text-lg font-bold text-[#0F1F17] dark:text-[#ECEEE6]">
                 Doskani xonaga biriktiriş
               </h3>
-              <p className="text-xs font-mono text-slate-500 dark:text-slate-400">
+              <p className="text-xs font-mono text-[#6B7F67] dark:text-[#9BAE97]">
                 Qurilma ID: {assignModalBoard.mac !== 'N/A' ? assignModalBoard.mac : assignModalBoard.key}
               </p>
             </div>
@@ -526,7 +526,7 @@ export function BoardsView({
             <div>
               <label
                 htmlFor="assignRoomName"
-                className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5"
+                className="block text-sm font-medium text-[#3D4337] dark:text-[#C7CBB8] mb-1.5"
               >
                 Xona nomi
               </label>
@@ -539,7 +539,7 @@ export function BoardsView({
                 value={assignRoomName}
                 onChange={(e) => setAssignRoomName(e.target.value)}
                 placeholder="Masalan: 101-Fizika yoki 204-Informatika"
-                className="w-full h-10 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-500"
+                className="w-full h-10 px-3 rounded-lg border border-[#C7CBB8] dark:border-[#3D4337] bg-white dark:bg-[#0F1F17] text-sm text-[#0F1F17] dark:text-[#ECEEE6] placeholder:text-[#6B7F67] focus:outline-none focus:ring-2 focus:ring-[#3E5A3F] dark:focus:ring-[#6B7F67]"
               />
             </div>
 
@@ -547,14 +547,14 @@ export function BoardsView({
               <button
                 type="button"
                 onClick={() => setAssignModalBoard(null)}
-                className="px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
+                className="px-4 py-2 rounded-lg border border-[#C7CBB8] dark:border-[#3D4337] text-xs font-semibold text-[#3D4337] dark:text-[#C7CBB8] hover:bg-[#ECEEE4] dark:hover:bg-[#1E3A2E] cursor-pointer"
               >
                 Bekor qiliş
               </button>
               <button
                 type="submit"
                 disabled={assigning}
-                className="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold disabled:opacity-50 cursor-pointer"
+                className="px-4 py-2 rounded-lg bg-[#1E3A2E] hover:bg-[#3E5A3F] dark:bg-[#3E5A3F] dark:hover:bg-[#4D6F4E] text-[#F4F5EF] text-xs font-semibold disabled:opacity-50 cursor-pointer"
               >
                 {assigning ? 'Saqlanmoqda...' : 'Saqlaş'}
               </button>

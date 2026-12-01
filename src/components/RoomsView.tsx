@@ -75,10 +75,10 @@ export function RoomsView({
       <div className="lg:col-span-4 space-y-4">
         <form
           onSubmit={handleSubmit}
-          className="border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-[#111622] p-5 space-y-4"
+          className="border border-[#C7CBB8]/85 dark:border-[#263D30] rounded-xl bg-[#FAFAF6] dark:bg-[#15281F] p-5 space-y-4"
         >
           <div className="flex items-center justify-between">
-            <h2 className="font-display text-base font-bold text-slate-900 dark:text-white">
+            <h2 className="font-display text-base font-bold text-[#0F1F17] dark:text-[#ECEEE6]">
               {editingId ? 'Xonani tahrirlaş' : 'Yangi xona qōşiş'}
             </h2>
             {editingId && (
@@ -89,7 +89,7 @@ export function RoomsView({
                   setDeviceId('');
                   setRoomName('');
                 }}
-                className="text-xs font-medium text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 cursor-pointer"
+                className="text-xs font-medium text-[#6B7F67] hover:text-[#0F1F17] dark:hover:text-[#ECEEE6] cursor-pointer"
               >
                 Bekor qiliş
               </button>
@@ -97,7 +97,7 @@ export function RoomsView({
           </div>
 
           {formError && (
-            <div className="text-xs text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 rounded-lg px-3 py-2">
+            <div className="text-xs text-[#7F2F2A] dark:text-[#F0B4AE] bg-[#F8EAE8] dark:bg-[#331A18] border border-[#DFB9B5] dark:border-[#6A322D] rounded-lg px-3 py-2">
               {formError}
             </div>
           )}
@@ -105,7 +105,7 @@ export function RoomsView({
           <div>
             <label
               htmlFor="roomDeviceId"
-              className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5"
+              className="block text-xs font-medium text-[#3D4337] dark:text-[#C7CBB8] mb-1.5"
             >
               Qurilma ID yoki MAC manzil
             </label>
@@ -117,14 +117,14 @@ export function RoomsView({
               value={deviceId}
               onChange={(e) => setDeviceId(e.target.value)}
               placeholder="Masalan: 00:1A:2B:3C:4D:5E"
-              className="w-full h-10 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm font-mono text-slate-900 dark:text-slate-100 disabled:opacity-60 focus:outline-none focus:ring-2 focus:ring-sky-500"
+              className="w-full h-10 px-3 rounded-lg border border-[#C7CBB8] dark:border-[#3D4337] bg-white dark:bg-[#0F1F17] text-sm font-mono text-[#0F1F17] dark:text-[#ECEEE6] placeholder:text-[#6B7F67] disabled:opacity-60 focus:outline-none focus:ring-2 focus:ring-[#3E5A3F] dark:focus:ring-[#6B7F67]"
             />
           </div>
 
           <div>
             <label
               htmlFor="roomNameInput"
-              className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5"
+              className="block text-xs font-medium text-[#3D4337] dark:text-[#C7CBB8] mb-1.5"
             >
               Xona nomi
             </label>
@@ -135,14 +135,14 @@ export function RoomsView({
               value={roomName}
               onChange={(e) => setRoomName(e.target.value)}
               placeholder="Masalan: 101-Fizika"
-              className="w-full h-10 px-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-500"
+              className="w-full h-10 px-3 rounded-lg border border-[#C7CBB8] dark:border-[#3D4337] bg-white dark:bg-[#0F1F17] text-sm text-[#0F1F17] dark:text-[#ECEEE6] placeholder:text-[#6B7F67] focus:outline-none focus:ring-2 focus:ring-[#3E5A3F] dark:focus:ring-[#6B7F67]"
             />
           </div>
 
           <button
             type="submit"
             disabled={saving}
-            className="w-full h-10 px-4 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors disabled:opacity-50 cursor-pointer"
+            className="w-full h-10 px-4 rounded-lg bg-[#1E3A2E] hover:bg-[#3E5A3F] dark:bg-[#3E5A3F] dark:hover:bg-[#4D6F4E] text-[#F4F5EF] text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors disabled:opacity-50 cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>{saving ? 'Saqlanmoqda...' : editingId ? 'Ōzgarişni saqlaş' : 'Xona qōşiş'}</span>
@@ -151,8 +151,8 @@ export function RoomsView({
 
         {/* Quick pick unassigned boards */}
         {unassignedBoards.length > 0 && !editingId && (
-          <div className="border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-[#111622] p-5 space-y-3">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          <div className="border border-[#C7CBB8]/85 dark:border-[#263D30] rounded-xl bg-[#FAFAF6] dark:bg-[#15281F] p-5 space-y-3">
+            <h3 className="text-xs font-semibold text-[#3D4337] dark:text-[#A9B8A4]">
               Aniqlangan biriktirilmagan doskalar
             </h3>
             <div className="space-y-2">
@@ -164,12 +164,12 @@ export function RoomsView({
                     key={b.key}
                     type="button"
                     onClick={() => setDeviceId(candidateId)}
-                    className="w-full text-left px-3 py-2.5 rounded-lg border border-slate-200 dark:border-slate-800 hover:border-sky-400 dark:hover:border-sky-600 transition-colors cursor-pointer"
+                    className="w-full text-left px-3 py-2.5 rounded-lg border border-[#C7CBB8] dark:border-[#2E493B] bg-white dark:bg-[#0F1F17]/60 hover:border-[#3E5A3F] dark:hover:border-[#6B7F67] transition-colors cursor-pointer"
                   >
-                    <div className="text-xs font-mono font-semibold text-slate-900 dark:text-white truncate">
+                    <div className="text-xs font-mono font-semibold text-[#0F1F17] dark:text-[#ECEEE6] truncate">
                       {candidateId}
                     </div>
-                    <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
+                    <div className="text-[11px] text-[#6B7F67] dark:text-[#9BAE97] mt-0.5">
                       {b.isOnline ? 'Onlayn' : 'Oflayn'} {b.ip ? `· ${b.ip}` : ''} — tanlaş uçun bosing
                     </div>
                   </button>
@@ -181,11 +181,11 @@ export function RoomsView({
       </div>
 
       {/* Right: Rooms Table */}
-      <div className="lg:col-span-8 border border-slate-200 dark:border-slate-800 rounded-xl bg-white dark:bg-[#111622] overflow-hidden">
-        <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-4">
+      <div className="lg:col-span-8 border border-[#C7CBB8]/85 dark:border-[#263D30] rounded-xl bg-[#FAFAF6] dark:bg-[#15281F] overflow-hidden">
+        <div className="px-5 py-4 border-b border-[#C7CBB8]/80 dark:border-[#263D30] flex items-center justify-between gap-4">
           <div className="flex items-center gap-2">
-            <DoorOpen className="w-4 h-4 text-sky-600 dark:text-sky-400" />
-            <h2 className="font-display text-base font-bold text-slate-900 dark:text-white">
+            <DoorOpen className="w-4 h-4 text-[#3E5A3F] dark:text-[#A6BE9E]" />
+            <h2 className="font-display text-base font-bold text-[#0F1F17] dark:text-[#ECEEE6]">
               Rōyxatdagi xonalar ({rooms.length})
             </h2>
           </div>
@@ -194,18 +194,18 @@ export function RoomsView({
         {loading && rooms.length === 0 ? (
           <div className="p-6 space-y-3">
             {[1, 2, 3].map((i) => (
-              <div key={i} className="h-10 bg-slate-100 dark:bg-slate-800 rounded animate-pulse" />
+              <div key={i} className="h-10 bg-[#E6E8DC] dark:bg-[#1E3A2E] rounded animate-pulse" />
             ))}
           </div>
         ) : rooms.length === 0 ? (
-          <div className="p-10 text-center text-sm text-slate-500 dark:text-slate-400">
+          <div className="p-10 text-center text-sm text-[#3D4337] dark:text-[#A9B8A4]">
             Hozirça birorta xona saqlanmagan. Çap tarafdagi şakl orqali birinçi xonani qōşing.
           </div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-500 dark:text-slate-400 bg-slate-50/70 dark:bg-slate-900/40">
+                <tr className="border-b border-[#C7CBB8]/80 dark:border-[#263D30] text-xs font-semibold text-[#3D4337] dark:text-[#A9B8A4] bg-[#ECEEE4]/70 dark:bg-[#14251C]">
                   <th className="py-3 px-4">Xona nomi</th>
                   <th className="py-3 px-4">Qurilma ID</th>
                   <th className="py-3 px-4">Aloqa</th>
@@ -213,35 +213,35 @@ export function RoomsView({
                   <th className="py-3 px-4 text-right">Amallar</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800/70 text-sm">
+              <tbody className="divide-y divide-[#C7CBB8]/50 dark:divide-[#263D30] text-sm">
                 {rooms.map((room) => {
                   const board = findBoardForRoom(room, boards);
                   const isOnline = Boolean(board?.isOnline);
                   return (
                     <tr
                       key={room.id}
-                      className="hover:bg-slate-50/80 dark:hover:bg-slate-900/40 transition-colors"
+                      className="hover:bg-[#ECEEE4]/50 dark:hover:bg-[#1E3A2E]/45 transition-colors"
                     >
-                      <td className="py-3 px-4 font-semibold text-slate-900 dark:text-white">
+                      <td className="py-3 px-4 font-semibold text-[#0F1F17] dark:text-[#ECEEE6]">
                         {room.name}
                       </td>
-                      <td className="py-3 px-4 font-mono text-xs text-slate-600 dark:text-slate-300">
+                      <td className="py-3 px-4 font-mono text-xs text-[#3D4337] dark:text-[#C7CBB8]">
                         {room.id}
                       </td>
                       <td className="py-3 px-4 text-xs">
                         {isOnline ? (
-                          <span className="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-medium">
+                          <span className="inline-flex items-center gap-1.5 text-[#3E5A3F] dark:text-[#A6BE9E] font-medium">
                             <Wifi className="w-3.5 h-3.5" />
                             <span>Onlayn</span>
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1.5 text-slate-500 dark:text-slate-400">
+                          <span className="inline-flex items-center gap-1.5 text-[#6B7F67] dark:text-[#8E9F89]">
                             <WifiOff className="w-3.5 h-3.5" />
                             <span>Oflayn</span>
                           </span>
                         )}
                       </td>
-                      <td className="py-3 px-4 text-xs text-slate-500 dark:text-slate-400 tabular-nums">
+                      <td className="py-3 px-4 text-xs text-[#3D4337] dark:text-[#A9B8A4] tabular-nums">
                         {room.addedBy || 'Admin'} · {room.addedAt || '-'}
                       </td>
                       <td className="py-3 px-4 text-right">
@@ -249,7 +249,7 @@ export function RoomsView({
                           <button
                             type="button"
                             onClick={() => handleEdit(room)}
-                            className="p-1.5 rounded-md border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                            className="p-1.5 rounded-md border border-[#C7CBB8] dark:border-[#3D4337] text-[#3D4337] dark:text-[#C7CBB8] hover:bg-[#ECEEE4] dark:hover:bg-[#1E3A2E] cursor-pointer"
                             aria-label={`${room.name} tahrirlaş`}
                           >
                             <Edit3 className="w-3.5 h-3.5" />
@@ -258,7 +258,7 @@ export function RoomsView({
                             type="button"
                             disabled={deletingId === room.id}
                             onClick={() => handleDelete(room.id)}
-                            className="p-1.5 rounded-md border border-rose-200 dark:border-rose-900/60 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 disabled:opacity-50 cursor-pointer"
+                            className="p-1.5 rounded-md border border-[#DFB9B5] dark:border-[#6A322D] text-[#7F2F2A] dark:text-[#F0B4AE] hover:bg-[#F8EAE8] dark:hover:bg-[#331A18] disabled:opacity-50 cursor-pointer"
                             aria-label={`${room.name} ōçiriş`}
                           >
                             <Trash2 className="w-3.5 h-3.5" />

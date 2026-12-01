@@ -9,7 +9,6 @@ import {
   Moon,
   RefreshCw,
   Settings,
-  SlidersHorizontal,
   Sun,
   Users,
   X,
@@ -302,8 +301,8 @@ export default function App() {
 
   if (bootstrapping) {
     return (
-      <div className="min-h-screen bg-slate-50 dark:bg-[#0B0F17] flex items-center justify-center">
-        <div className="text-sm text-slate-500 dark:text-slate-400">Yuklanmoqda...</div>
+      <div className="min-h-screen bg-[#F4F5EF] dark:bg-[#0F1F17] flex items-center justify-center">
+        <div className="text-sm text-[#3D4337] dark:text-[#A9B8A4]">Yuklanmoqda...</div>
       </div>
     );
   }
@@ -323,15 +322,15 @@ export default function App() {
   const renderSidebarNav = () => (
     <div className="flex flex-col h-full justify-between">
       <div className="space-y-6">
-        <div className="px-3 flex items-center gap-2.5">
-          <div className="w-10 h-10 rounded-xl bg-white border border-slate-200 dark:border-slate-700 flex items-center justify-center p-0.5 shrink-0 shadow-xs">
+        <div className="px-2.5 flex items-center gap-3">
+          <div className="w-10 h-10 rounded-xl bg-white border border-[#C7CBB8] dark:border-[#3D4337] flex items-center justify-center p-1 shrink-0">
             <img
               src="/assets/aistudio/1795889429398-removebg-preview_8b23da96.png"
               alt="SmartBoard 86 Logo"
               className="w-full h-full object-contain"
             />
           </div>
-          <span className="font-display font-bold text-base tracking-tight text-slate-900 dark:text-white whitespace-nowrap">
+          <span className="font-display font-bold text-base tracking-tight text-[#0F1F17] dark:text-[#ECEEE6] whitespace-nowrap">
             SmartBoard 86
           </span>
         </div>
@@ -350,8 +349,8 @@ export default function App() {
                 }}
                 className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors whitespace-nowrap cursor-pointer ${
                   isActive
-                    ? 'bg-sky-50 dark:bg-sky-950/40 text-sky-700 dark:text-sky-300 font-semibold'
-                    : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800/60 hover:text-slate-900 dark:hover:text-slate-100'
+                    ? 'bg-[#1E3A2E] text-[#F4F5EF] dark:bg-[#3E5A3F] dark:text-[#F4F5EF] font-semibold'
+                    : 'text-[#3D4337] dark:text-[#A9B8A4] hover:bg-[#ECEEE4] dark:hover:bg-[#1E3A2E]/70 hover:text-[#0F1F17] dark:hover:text-[#ECEEE6]'
                 }`}
               >
                 <Icon className="w-4 h-4 shrink-0" />
@@ -362,9 +361,9 @@ export default function App() {
         </nav>
       </div>
 
-      <div className="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-3">
-        <div className="px-3 py-2 flex items-center gap-3 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-800">
-          <div className="w-9 h-9 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden shrink-0 flex items-center justify-center text-slate-500 dark:text-slate-400">
+      <div className="pt-4 border-t border-[#C7CBB8]/80 dark:border-[#263D30] space-y-2.5">
+        <div className="px-3 py-2.5 flex items-center gap-3 rounded-xl bg-[#ECEEE4]/70 dark:bg-[#1E3A2E]/55 border border-[#C7CBB8]/80 dark:border-[#2E493B]">
+          <div className="w-9 h-9 rounded-full bg-[#C7CBB8]/60 dark:bg-[#3D4337] overflow-hidden shrink-0 flex items-center justify-center text-[#3D4337] dark:text-[#C7CBB8]">
             {avatarUrl ? (
               <img src={avatarUrl} alt={username || 'Profil'} className="w-full h-full object-cover" />
             ) : (
@@ -372,10 +371,10 @@ export default function App() {
             )}
           </div>
           <div className="min-w-0 flex-1">
-            <div className="font-semibold text-xs text-slate-900 dark:text-white truncate">
+            <div className="font-semibold text-xs text-[#0F1F17] dark:text-[#ECEEE6] truncate">
               {username || (userRole === 'ADMIN' ? 'Admin' : 'Ōqituvçi')}
             </div>
-            <div className="text-[11px] text-sky-600 dark:text-sky-400 font-medium truncate">
+            <div className="text-[11px] text-[#3E5A3F] dark:text-[#A6B9A0] font-medium truncate">
               {userRole === 'ADMIN' ? 'Administrator' : 'Ōqituvçi'}
             </div>
           </div>
@@ -384,7 +383,7 @@ export default function App() {
         <button
           type="button"
           onClick={() => void handleLogout()}
-          className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors cursor-pointer"
+          className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-medium text-[#8B322C] dark:text-[#E5A39E] hover:bg-[#F8EAE8] dark:hover:bg-[#331A18] transition-colors cursor-pointer"
         >
           <LogOut className="w-4 h-4 shrink-0" />
           <span>Çiqiş</span>
@@ -394,9 +393,9 @@ export default function App() {
   );
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-[#0B0F17] dark:text-slate-100 flex">
+    <div className="min-h-screen bg-[#F4F5EF] text-[#0F1F17] dark:bg-[#0F1F17] dark:text-[#ECEEE6] flex">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:w-64 lg:shrink-0 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-[#111622] p-4 flex-col sticky top-0 h-screen">
+      <aside className="hidden lg:flex lg:w-64 lg:shrink-0 border-r border-[#C7CBB8]/80 dark:border-[#263D30] bg-[#FAFAF6] dark:bg-[#14251C] p-4 flex-col sticky top-0 h-screen">
         {renderSidebarNav()}
       </aside>
 
@@ -404,15 +403,15 @@ export default function App() {
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
           <div
-            className="fixed inset-0 bg-slate-950/50"
+            className="fixed inset-0 bg-[#0F1F17]/65 backdrop-blur-[1px]"
             onClick={() => setMobileMenuOpen(false)}
           />
-          <aside className="relative z-10 w-64 max-w-[80vw] bg-white dark:bg-[#111622] border-r border-slate-200 dark:border-slate-800 p-4 flex flex-col h-full">
+          <aside className="relative z-10 w-64 max-w-[80vw] bg-[#FAFAF6] dark:bg-[#14251C] border-r border-[#C7CBB8]/80 dark:border-[#263D30] p-4 flex flex-col h-full">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(false)}
               aria-label="Menyuni yopiş"
-              className="absolute top-4 right-4 p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+              className="absolute top-4 right-4 p-1.5 rounded-lg text-[#3D4337] dark:text-[#C7CBB8] hover:bg-[#ECEEE4] dark:hover:bg-[#1E3A2E] cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -424,13 +423,13 @@ export default function App() {
       {/* Main Content Area */}
       <div className="flex-1 min-w-0 flex flex-col">
         {/* Top Bar Contract: Breadcrumb on left, concise action on right */}
-        <header className="sticky top-0 z-30 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#111622]/95 backdrop-blur-sm px-4 sm:px-6 py-3.5 flex items-center justify-between gap-6">
+        <header className="sticky top-0 z-30 border-b border-[#C7CBB8]/80 dark:border-[#263D30] bg-[#FAFAF6]/95 dark:bg-[#14251C]/95 backdrop-blur-sm px-4 sm:px-6 py-3.5 flex items-center justify-between gap-6">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
               aria-label="Menyuni oçiş"
-              className="lg:hidden p-2 -ml-1 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 cursor-pointer"
+              className="lg:hidden p-2 -ml-1 rounded-lg border border-[#C7CBB8] dark:border-[#3D4337] text-[#0F1F17] dark:text-[#ECEEE6] bg-white dark:bg-[#1E3A2E] cursor-pointer"
             >
               <Menu className="w-4 h-4" />
             </button>
@@ -440,11 +439,11 @@ export default function App() {
                 alt="SmartBoard 86 Logo"
                 className="w-5 h-5 object-contain lg:hidden"
               />
-              <span className="text-slate-400 dark:text-slate-500 hidden sm:inline whitespace-nowrap">
+              <span className="text-[#6B7F67] dark:text-[#8E9F89] hidden sm:inline whitespace-nowrap">
                 SmartBoard 86
               </span>
-              <span className="text-slate-300 dark:text-slate-700 hidden sm:inline">/</span>
-              <h1 className="font-display font-bold text-slate-900 dark:text-white truncate">
+              <span className="text-[#C7CBB8] dark:text-[#3D4337] hidden sm:inline">/</span>
+              <h1 className="font-display font-bold text-[#0F1F17] dark:text-[#ECEEE6] truncate">
                 {currentNav.label}
               </h1>
             </div>
@@ -452,7 +451,7 @@ export default function App() {
 
           <div className="flex items-center gap-2.5 shrink-0">
             {data?.serverTime && (
-              <span className="hidden md:inline text-xs font-mono tabular-nums text-slate-500 dark:text-slate-400 whitespace-nowrap">
+              <span className="hidden md:inline text-xs font-mono tabular-nums text-[#3D4337] dark:text-[#A9B8A4] whitespace-nowrap">
                 {data.serverTime}
               </span>
             )}
@@ -460,7 +459,7 @@ export default function App() {
               type="button"
               onClick={toggleTheme}
               aria-label="Mavzuni almaştiriş"
-              className="h-9 px-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors inline-flex items-center justify-center cursor-pointer"
+              className="h-9 px-2.5 rounded-lg border border-[#C7CBB8] dark:border-[#3D4337] bg-white dark:bg-[#1E3A2E] text-[#3D4337] dark:text-[#C7CBB8] hover:bg-[#ECEEE4] dark:hover:bg-[#294A3B] transition-colors inline-flex items-center justify-center cursor-pointer shrink-0"
             >
               {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
@@ -468,7 +467,7 @@ export default function App() {
               type="button"
               disabled={loadingData}
               onClick={() => void refreshAll(false)}
-              className="h-9 px-3.5 rounded-lg bg-slate-900 dark:bg-sky-600 hover:bg-slate-800 dark:hover:bg-sky-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors disabled:opacity-60 whitespace-nowrap shrink-0 cursor-pointer"
+              className="h-9 px-3.5 rounded-lg bg-[#1E3A2E] dark:bg-[#3E5A3F] hover:bg-[#3E5A3F] dark:hover:bg-[#4D6F4E] text-[#F4F5EF] text-xs font-semibold inline-flex items-center gap-1.5 transition-colors disabled:opacity-60 whitespace-nowrap shrink-0 cursor-pointer"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${loadingData ? 'animate-spin' : ''}`} />
               <span>Yangilaş</span>
@@ -480,7 +479,7 @@ export default function App() {
           {dataError && (
             <div
               role="alert"
-              className="mb-5 border border-rose-200 dark:border-rose-900 bg-rose-50 dark:bg-rose-950/40 rounded-xl px-4 py-3 flex items-center justify-between gap-4 text-sm text-rose-800 dark:text-rose-200"
+              className="mb-5 border border-[#DFB9B5] dark:border-[#6A322D] bg-[#F8EAE8] dark:bg-[#331A18] rounded-xl px-4 py-3 flex items-center justify-between gap-4 text-sm text-[#7F2F2A] dark:text-[#F0B4AE]"
             >
               <div className="flex items-center gap-2">
                 <AlertCircle className="w-4 h-4 shrink-0" />
@@ -559,8 +558,8 @@ export default function App() {
           role="status"
           className={`fixed bottom-5 right-5 z-50 max-w-sm rounded-xl border px-4 py-3 text-xs font-semibold shadow-lg flex items-center gap-2.5 ${
             toast.type === 'success'
-              ? 'bg-white dark:bg-slate-900 border-emerald-300 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300'
-              : 'bg-white dark:bg-slate-900 border-rose-300 dark:border-rose-800 text-rose-800 dark:text-rose-300'
+              ? 'bg-[#FAFAF6] dark:bg-[#16291F] border-[#6B7F67] dark:border-[#3E5A3F] text-[#1E3A2E] dark:text-[#C7CBB8]'
+              : 'bg-[#FAFAF6] dark:bg-[#331A18] border-[#DFB9B5] dark:border-[#6A322D] text-[#7F2F2A] dark:text-[#F0B4AE]'
           }`}
         >
           {toast.type === 'success' ? (
